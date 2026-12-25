@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="renyah.id — camilan gurih pilihan toko ibu, dikemas rapi untuk teman santai dan berbagi.">
+  <title>renyah.id — Camilan Gurih untuk Teman Cerita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="#beranda" aria-label="renyah.id, kembali ke beranda">renyah<span>.id</span></a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#varian">Varian</a>
+        <a href="#kemasan">Kemasan</a>
+        <a href="#cara-order">Cara Order</a>
+      </nav>
+      <!-- Ganti nomor pada wa.me (format internasional tanpa tanda +) dengan nomor toko. -->
+      <a class="button button-small button-dark" href="https://wa.me/6281234567890?text=Halo%20renyah.id%2C%20saya%20ingin%20pesan%20camilan." target="_blank" rel="noopener">Pesan sekarang <span>↗</span></a>
+      <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Teman renyah setiap hari</p>
+          <h1>Camilan gurih,<br><em>dibuat untuk dinikmati.</em></h1>
+          <p class="hero-text">Pilihan camilan dari toko ibu yang siap menemani waktu santai, ngobrol, dan berbagi. Buka satu, susah berhenti.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://wa.me/6281234567890?text=Halo%20renyah.id%2C%20saya%20ingin%20pesan%20camilan." target="_blank" rel="noopener">Pesan via <span>↗</span></a>
+            <!-- Ganti URL dengan alamat toko renyah.id yang sebenarnya di Shopee. -->
+            <a class="text-link" href="https://shopee.co.id/" target="_blank" rel="noopener">Lihat di Shopee <span>↗</span></a>
+          </div>
+          <div class="hero-note"><strong>renyah.id</strong><span>Camilan pilihan untuk teman cerita</span></div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-label">Pilihan ibu<br><strong>untuk rumah</strong></div>
+          <img src="https://images.unsplash.com/photo-1621939514649-280e2aa75f75?auto=format&fit=crop&w=1000&q=85" alt="Aneka camilan gurih dalam mangkuk" class="hero-image">
+          <div class="stamp">renyah<br><b>.id</b></div>
+          <div class="visual-caption"><span class="caption-line"></span><span>Gurihnya<br>pas, renyahnya<br>berkesan.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog section" id="varian">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span></span> Pilihan camilan</p><h2>Temukan teman<br><em>ngemilmu.</em></h2></div>
+          <p class="section-intro">Dari yang klasik sampai yang bikin penasaran, pilih camilan favoritmu untuk stok di rumah.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter varian camilan">
+          <button class="filter-button active" data-filter="semua">Semua <span>06</span></button>
+          <button class="filter-button" data-filter="makroni">Makroni <span>02</span></button>
+          <button class="filter-button" data-filter="bidara">Bidara <span>02</span></button>
+          <button class="filter-button" data-filter="lainnya">Lainnya <span>02</span></button>
+        </div>
+        <!-- Edit harga dan gramasi per produk pada elemen .product-meta di bawah ini. -->
+        <div class="product-grid">
+          <article class="product-card" data-category="makroni">
+            <div class="product-photo photo-makroni"><img src="https://images.unsplash.com/photo-1576506295286-5cda18df43e7?auto=format&fit=crop&w=700&q=85" alt="Makroni keju renyah"></div>
+            <div class="product-info"><div><p class="product-type">Makroni · Favorit</p><h3>Makroni Keju</h3></div><span class="product-arrow">↗</span><p class="product-description">Gurih keju yang akrab, renyah di setiap gigitan.</p><div class="product-meta"><strong>Rp 25.000</strong><span>250 gram</span></div></div>
+          </article>
+          <article class="product-card" data-category="bidara">
+            <div class="product-photo photo-bidara"><img src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=700&q=85" alt="Keripik daun bidara renyah"></div>
+            <div class="product-info"><div><p class="product-type">Keripik · Unik</p><h3>Keripik Daun Bidara</h3></div><span class="product-arrow">↗</span><p class="product-description">Tipis, gurih, dan punya rasa yang bikin ingin lagi.</p><div class="product-meta"><strong>Rp 25.000</strong><span>150 gram</span></div></div>
+          </article>
+          <article class="product-card" data-category="makroni">
+            <div class="product-photo photo-makroni"><img src="https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?auto=format&fit=crop&w=700&q=85" alt="Makroni pedas gurih"></div>
+            <div class="product-info"><div><p class="product-type">Makroni · Berani</p><h3>Makroni Balado</h3></div><span class="product-arrow">↗</span><p class="product-description">Bumbu balado gurih dengan sentuhan pedas yang seru.</p><div class="product-meta"><strong>Rp 25.000</strong><span>250 gram</span></div></div>
+          </article>
+          <article class="product-card" data-category="bidara">
+            <div class="product-photo photo-bidara"><img src="https://images.unsplash.com/photo-1621939514649-280e2aa75f75?auto=format&fit=crop&w=700&q=85" alt="Keripik bidara bumbu gurih"></div>
+            <div class="product-info"><div><p class="product-type">Keripik · Gurih</p><h3>Bidara Original</h3></div><span class="product-arrow">↗</span><p class="product-description">Rasa original yang sederhana dan selalu dirindukan.</p><div class="product-meta"><strong>Rp 25.000</strong><span>150 gram</span></div></div>
+          </article>
+          <article class="product-card" data-category="lainnya">
+            <div class="product-photo photo-other"><img src="https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=700&q=85" alt="Keripik kentang gurih"></div>
+            <div class="product-info"><div><p class="product-type">Keripik · Klasik</p><h3>Keripik Kentang</h3></div><span class="product-arrow">↗</span><p class="product-description">Irisan kentang tipis dengan bunyi kriuk yang pas.</p><div class="product-meta"><strong>Rp 25.000</strong><span>200 gram</span></div></div>
+          </article>
+          <article class="product-card" data-category="lainnya">
+            <div class="product-photo photo-other"><img src="https://images.unsplash.com/photo-1599599810694-57a8a6e83f8a?auto=format&fit=crop&w=700&q=85" alt="Aneka camilan gurih pilihan"></div>
+            <div class="product-info"><div><p class="product-type">Camilan · Pilihan</p><h3>Aneka Camilan Gurih</h3></div><span class="product-arrow">↗</span><p class="product-description">Koleksi gurih untuk kamu yang suka coba-coba.</p><div class="product-meta"><strong>Rp 25.000</strong><span>250 gram</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="packaging section" id="kemasan"><div class="container packaging-grid"><div class="packaging-art"><div class="pouch"><div class="pouch-seal">renyah.id</div><div class="pouch-name">camilan<br><em>gurih</em></div><div class="pouch-detail">pilihan toko ibu<br>— camilan rumahan —</div></div><span class="art-doodle doodle-one">✦</span><span class="art-doodle doodle-two">○</span></div><div class="packaging-copy"><p class="eyebrow light"><span></span> Dikemas dengan perhatian</p><h2>Rapi di luar,<br><em>renyah di dalam.</em></h2><p>Kami memilih kemasan yang cukup besar untuk stok camilan di rumah, tetap rapi saat dikirim, dan mudah disimpan kembali.</p><ul class="feature-list"><li><span>01</span><div><strong>Standing pouch besar</strong><p>Ukuran 20 × 29 cm, muat lebih banyak untuk dinikmati bersama.</p></div></li><li><span>02</span><div><strong>Ziplock rapat</strong><p>Buka, ambil secukupnya, lalu tutup lagi dengan praktis.</p></div></li><li><span>03</span><div><strong>Segel pull-tab rapi</strong><p>Segel khas renyah.id yang menjaga pesanan tetap aman.</p></div></li></ul></div></div></section>
+
+    <!-- Ganti nomor dan tautan Shopee berikut sesuai akun toko. -->
+    <section class="order section" id="cara-order"><div class="container"><div class="order-heading"><p class="eyebrow"><span></span> Mau ngemil?</p><h2>Pesan dengan<br><em>cara favoritmu.</em></h2><p>Tak perlu bingung. Kami siap bantu dari pilih varian sampai camilan tiba di rumah.</p></div><div class="order-options"><a class="order-option" href="https://wa.me/6281234567890?text=Halo%20renyah.id%2C%20saya%20ingin%20pesan%20%5BNama%20Varian%5D%20sebanyak%20%5BJumlah%5D%20pack." target="_blank" rel="noopener"><span class="order-number">01</span><div><h3>Pesan via </h3><p>Kirim nama varian dan jumlahnya. Kami balas secepatnya.</p><strong>Mulai chat <span>↗</span></strong></div><span class="order-icon">☏</span></a><a class="order-option" href="https://shopee.co.id/" target="_blank" rel="noopener"><span class="order-number">02</span><div><h3>Checkout lewat Shopee</h3><p>Pilih produk, masukkan keranjang, dan tunggu di rumah.</p><strong>Buka toko Shopee <span>↗</span></strong></div><span class="order-icon">⌂</span></a></div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-top"><a class="logo footer-logo" href="#beranda">renyah<span>.id</span></a><p>Camilan gurih pilihan<br>toko ibu, untuk hari-hari kamu.</p><div class="footer-links"><a href="https://wa.me/6281234567890" target="_blank" rel="noopener" aria-label="Hubungi renyah.id lewat "> ↗</a><a href="https://shopee.co.id/" target="_blank" rel="noopener">Shopee ↗</a></div></div><div class="container footer-bottom"><span>© 2026 renyah.id</span><span>Diproduksi rumahan dengan sepenuh hati.</span></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
