@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Panel admin renyah.id — kalkulator HPP dan rekap produksi camilan.">
+  <title>Admin · Kalkulator HPP — renyah.id</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="locked">
+  <div class="lock-screen" id="lock-screen">
+    <div class="lock-card">
+      <a class="brand brand-lock" href="../index.html" aria-label="renyah.id">renyah<span>.id</span></a>
+      <p class="eyebrow">Panel internal</p>
+      <h1>Akses terbatas</h1>
+      <p class="lock-copy">Masukkan PIN untuk membuka kalkulator HPP dan rekap produksi.</p>
+
+      <form class="pin-form" id="pin-form" novalidate>
+        <label class="sr-only" for="pin-input">PIN admin</label>
+        <input id="pin-input" type="password" inputmode="text" autocomplete="current-password"
+               autocapitalize="off" spellcheck="false"
+               placeholder="PIN admin" aria-describedby="pin-error" required>
+        <button type="submit" class="btn btn-primary">Buka panel</button>
+        <p class="pin-error" id="pin-error" role="alert" aria-live="assertive"></p>
+      </form>
+
+      <p class="lock-foot">renyah.id · panel produksi</p>
+    </div>
+  </div>
+
+  <div class="admin-shell" id="admin-shell">
+    <header class="site-header">
+      <div class="shell header-inner">
+        <div class="header-brand">
+          <a class="brand" href="../index.html">renyah<span>.id</span></a>
+          <span class="header-rule" aria-hidden="true"></span>
+          <span class="header-label">Admin</span>
+        </div>
+        <div class="header-actions">
+          <span class="conn-status" id="conn-status" data-state="idle" role="status" aria-live="polite">
+            <span class="conn-dot" aria-hidden="true"></span>
+            <span class="conn-text">Memuat data</span>
+          </span>
+          <button type="button" class="btn btn-ghost btn-lock" id="lock-btn">Kunci</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell page">
+      <section class="page-intro">
+        <p class="eyebrow">Produksi &amp; harga</p>
+        <div class="intro-row">
+          <h1>Kalkulator <span>HPP</span></h1>
+          <p>Hitung modal bahan, kemasan, laba, dan BEP alat secara langsung. Simpan hasilnya ke Google Sheets agar rekap selalu rapi.</p>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <section class="panel form-panel" aria-labelledby="form-title">
+          <div class="panel-head">
+            <div>
+              <h2 id="form-title">Input kulakan</h2>
+              <p class="panel-sub">Kolom bertanda <span class="required">*</span> wajib diisi.</p>
+            </div>
+            <button type="button" class="text-btn" id="reset-btn">Reset form</button>
+          </div>
+
+          <form id="hpp-form" novalidate>
+            <div class="form-grid">
+              <div class="field field-wide">
+                <label for="nama-produk">Nama produk <span class="required">*</span></label>
+                <input id="nama-produk" name="namaProduk" type="text" autocomplete="off"
+                       placeholder="Contoh: Basreng" maxlength="80" required>
+              </div>
+
+              <div class="field">
+                <label for="berat-stok">Berat stok <span class="required">*</span></label>
+                <div class="input-wrap">
+                  <input id="berat-stok" name="beratStok" type="number" inputmode="decimal"
+                         min="1" step="any" placeholder="1000" required>
+                  <span class="input-unit">g</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="harga-stok">Harga beli stok <span class="required">*</span></label>
+                <div class="input-wrap has-prefix">
+                  <span class="input-unit prefix">Rp</span>
+                  <input id="harga-stok" name="hargaStok" type="number" inputmode="numeric"
+                         min="0" step="any" placeholder="40000" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="harga-plastik">Plastik / pcs</label>
+                <div class="input-wrap has-prefix">
+                  <span class="input-unit prefix">Rp</span>
+                  <input id="harga-plastik" name="hargaPlastik" type="number" inputmode="numeric"
+                         min="0" step="any" value="1000">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="harga-stiker">Stiker / pcs</label>
+                <div class="input-wrap has-prefix">
+                  <span class="input-unit prefix">Rp</span>
+                  <input id="harga-stiker" name="hargaStiker" type="number" inputmode="numeric"
+                         min="0" step="any" value="650">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="gramasi">Gramasi / bungkus <span class="required">*</span></label>
+                <div class="input-wrap">
+                  <input id="gramasi" name="gramasi" type="number" inputmode="decimal"
+                         min="1" step="any" placeholder="120" required>
+                  <span class="input-unit">g</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="harga-jual">Harga jual / bungkus <span class="required">*</span></label>
+                <div class="input-wrap has-prefix">
+                  <span class="input-unit prefix">Rp</span>
+                  <input id="harga-jual" name="hargaJual" type="number" inputmode="numeric"
+                         min="0" step="any" placeholder="10000" required>
+                </div>
+              </div>
+
+              <div class="field field-wide">
+                <label for="modal-alat">Modal alat / sealer <span class="optional">(opsional)</span></label>
+                <div class="input-wrap has-prefix">
+                  <span class="input-unit prefix">Rp</span>
+                  <input id="modal-alat" name="modalAlat" type="number" inputmode="numeric"
+                         min="0" step="any" value="132000">
+                </div>
+                <p class="field-hint">Dipakai untuk menghitung BEP alat, tidak disimpan ke kolom spreadsheet.</p>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="save-btn">Simpan ke Google Sheets</button>
+              <button type="button" class="btn btn-outline" id="cancel-edit-btn" hidden>Batal edit</button>
+            </div>
+            <p class="form-message" id="form-message" role="alert" aria-live="assertive"></p>
+          </form>
+        </section>
+
+        <aside class="panel summary-panel" aria-labelledby="summary-title">
+          <div class="panel-head summary-head">
+            <div>
+              <h2 id="summary-title">Ringkasan HPP</h2>
+              <p class="panel-sub" id="summary-product">Belum ada produk dipilih</p>
+            </div>
+            <span class="badge">Per bungkus</span>
+          </div>
+
+          <div class="hpp-hero">
+            <span class="hpp-label">Total HPP / bungkus</span>
+            <strong class="hpp-value" id="out-hpp">Rp 0</strong>
+            <span class="hpp-note" id="out-hpp-note">Bahan + plastik + stiker</span>
+          </div>
+
+          <dl class="summary-list">
+            <div class="summary-item">
+              <dt>Modal bahan / kg</dt>
+              <dd id="out-modal-kg">Rp 0</dd>
+            </div>
+            <div class="summary-item">
+              <dt>Modal bahan / gram</dt>
+              <dd id="out-modal-gram">Rp 0</dd>
+            </div>
+            <div class="summary-item">
+              <dt>Modal bahan / bungkus</dt>
+              <dd id="out-bahan-pcs">Rp 0</dd>
+            </div>
+            <div class="summary-item">
+              <dt>Plastik + stiker</dt>
+              <dd id="out-kemasan">Rp 0</dd>
+            </div>
+            <div class="summary-item is-profit">
+              <dt>Laba bersih / bungkus</dt>
+              <dd id="out-laba">Rp 0</dd>
+            </div>
+            <div class="summary-item is-profit">
+              <dt>Margin</dt>
+              <dd id="out-margin">0%</dd>
+            </div>
+            <div class="summary-item">
+              <dt>Estimasi bungkus / stok</dt>
+              <dd id="out-pcs">0 bungkus</dd>
+            </div>
+            <div class="summary-item is-total">
+              <dt>Total laba kotor / stok</dt>
+              <dd id="out-total-laba">Rp 0</dd>
+            </div>
+            <div class="summary-item is-bep">
+              <dt>BEP alat / sealer</dt>
+              <dd id="out-bep">—</dd>
+            </div>
+          </dl>
+
+          <p class="summary-foot" id="summary-foot">Isi berat stok, harga beli, dan gramasi untuk melihat perhitungan.</p>
+        </aside>
+      </div>
+
+      <section class="panel table-panel" aria-labelledby="table-title">
+        <div class="panel-head table-head">
+          <div>
+            <h2 id="table-title">Daftar produk</h2>
+            <p class="panel-sub"><span id="product-count">0</span> SKU tersimpan · harga &amp; gramasi per bungkus</p>
+          </div>
+          <div class="table-actions">
+            <button type="button" class="btn btn-ghost" id="refresh-btn">Muat ulang</button>
+            <button type="button" class="btn btn-outline" id="copy-json-btn">Salin JSON Katalog</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Produk</th>
+                <th scope="col" class="num">Gramasi</th>
+                <th scope="col" class="num">Modal/kg</th>
+                <th scope="col" class="num">HPP/pcs</th>
+                <th scope="col" class="num">Harga jual</th>
+                <th scope="col" class="num">Laba/pcs</th>
+                <th scope="col" class="num">Margin</th>
+                <th scope="col" class="num">Bungkus/stok</th>
+                <th scope="col" class="actions-col">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="product-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <details class="panel deploy-panel">
+        <summary>Panduan singkat menghubungkan Google Sheets</summary>
+        <ol class="deploy-steps">
+          <li>Buat spreadsheet baru dan tambahkan sheet bernama <code>Produk_HPP</code>.</li>
+          <li>Buka <strong>Extensions → Apps Script</strong>, tempel isi <code>Code.gs</code>, lalu simpan.</li>
+          <li>Pilih <strong>Deploy → New deployment → Web app</strong>.</li>
+          <li>Atur <strong>Execute as: Me</strong> dan <strong>Who has access: Anyone</strong>, lalu deploy.</li>
+          <li>Salin URL Web App ke konstanta <code>API_URL</code> di <code>admin/admin.js</code> (lihat komentar TODO).</li>
+          <li>Muat ulang halaman. Data terakhir tetap tersedia dari <code>localStorage</code> saat offline.</li>
+        </ol>
+        <p class="deploy-note">PIN bersifat penjagaan ringan di sisi browser. Untuk keamanan sungguhan, gunakan autentikasi di sisi server.</p>
+      </details>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <span>© 2026 renyah.id · Panel produksi</span>
+        <a href="../index.html">Kembali ke web utama</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="admin.js"></script>
+</body>
+</html>
