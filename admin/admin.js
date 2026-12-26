@@ -355,6 +355,7 @@ function updateSummary() {
     foot = 'Perhitungan belum termasuk ongkir dan biaya operasional lain.';
   }
   el('summary-foot').textContent = foot;
+  updateRecapPreview();
 }
 
 function handleFormInput(event) {
@@ -444,6 +445,7 @@ function renderTable() {
           </div>
         </td>
       </tr>`;
+    updateRecapPreview();
     return;
   }
 
@@ -471,6 +473,7 @@ function renderTable() {
         </td>
       </tr>`;
   }).join('');
+  updateRecapPreview();
 }
 
 /* --------------------------------- API ----------------------------------- */
@@ -735,6 +738,191 @@ async function copyCatalog() {
   }
 }
 
+/* ------------------------------ Rekap teks ------------------------------- */
+
+function getCurrentItem() {
+  const data = readForm();
+  if (
+    !data.namaProduk
+    || data.beratStok <= 0
+    || data.hargaStok <= 0
+    || data.gramasi <= 0
+    || data.hargaJual <= 0
+    || data.gramasi > data.beratStok
+    || data.hargaPlastik < 0
+    || data.hargaStiker < 0
+  ) return null;
+
+  const result = calculate(data);
+  return {
+    ...data,
+    modalPerKg: round(result.modalPerKg),
+    hpp: round(result.hpp),
+    laba: round(result.laba),
+    margin: round(result.margin),
+    estPcs: result.estPcs,
+    estLabaStok: round(result.estLabaStok),
+  };
+}
+
+function formatRekapTeks(items, { mode = 'single', selectedItem = null, sealerCost = 0 } = {}) {
+  const cost = Math.max(0, Number(sealerCost) || 0);
+  const list = Array.isArray(items) ? items : [];
+
+  if (mode === 'all') {
+    if (!list.length) return '';
+
+    const totalModalStok = list.reduce((sum, item) => sum + (Number(item.hargaStok) || 0), 0);
+    const totalLabaStok = list.reduce((sum, item) => sum + (Number(item.estLabaStok) || 0), 0);
+    const totalPacks = list.reduce((sum, item) => sum + (Number(item.estPcs) || 0), 0);
+    const avgLaba = totalPacks > 0 ? totalLabaStok / totalPacks : 0;
+    const bep = cost > 0 && avgLaba > 0
+      ? Math.ceil((cost / avgLaba) - 1e-9)
+      : null;
+
+    const lines = [
+      'REKAP HPP - renyah.id',
+      '',
+      'Ringkasan',
+      `- Jumlah SKU: ${list.length}`,
+      `- Total modal stok: ${rupiah(totalModalStok)}`,
+      `- Estimasi total laba stok: ${rupiah(totalLabaStok)}`,
+    ];
+
+    if (cost > 0) {
+      lines.push(bep
+        ? `- BEP sealer: ${formatNumber(bep, 0)} bungkus (modal ${rupiah(cost)}, rata-rata laba seluruh SKU)`
+        : `- BEP sealer: belum dapat dihitung (modal ${rupiah(cost)})`);
+    }
+
+    lines.push('', 'Rincian produk:');
+    list.forEach((item, index) => {
+      lines.push(`${index + 1}. ${item.namaProduk}`);
+      lines.push(`   Stok ${formatNumber(item.beratStok)} g · beli ${rupiah(item.hargaStok)}`);
+      lines.push(`   ${formatNumber(item.gramasi)} g · HPP ${rupiah(item.hpp)} · jual ${rupiah(item.hargaJual)}`);
+      lines.push(`   Laba ${rupiah(item.laba)} (${formatNumber(item.margin, 1)}%) · ${formatNumber(item.estPcs, 0)} bungkus · laba stok ${rupiah(item.estLabaStok)}`);
+      if (index < list.length - 1) lines.push('');
+    });
+
+    return lines.join('\n');
+  }
+
+  if (!selectedItem) return '';
+
+  const item = selectedItem;
+  const lines = [
+    'REKAP HPP - renyah.id',
+    '',
+    `Produk: ${item.namaProduk}`,
+    `Stok: ${formatNumber(item.beratStok)} g · beli ${rupiah(item.hargaStok)}`,
+    `Gramasi: ${formatNumber(item.gramasi)} g / bungkus`,
+    `HPP/pcs: ${rupiah(item.hpp)}`,
+    `Harga jual: ${rupiah(item.hargaJual)}`,
+    `Laba/pcs: ${rupiah(item.laba)} (${formatNumber(item.margin, 1)}%)`,
+    `Estimasi hasil: ${formatNumber(item.estPcs, 0)} bungkus`,
+    `Laba stok: ${rupiah(item.estLabaStok)}`,
+  ];
+
+  if (cost > 0) {
+    const laba = Number(item.laba) || 0;
+    lines.push(laba > 0
+      ? `BEP sealer: ${formatNumber(Math.ceil((cost / laba) - 1e-9), 0)} bungkus (modal ${rupiah(cost)})`
+      : `BEP sealer: belum dapat dihitung (laba/pcs ≤ 0)`);
+  }
+
+  return lines.join('\n');
+}
+
+function showRecapStatus(message, tone = '') {
+  const node = el('recap-status');
+  node.textContent = message;
+  node.classList.toggle('is-error', tone === 'error');
+  window.clearTimeout(state.recapStatusTimer);
+  if (message) {
+    state.recapStatusTimer = window.setTimeout(() => {
+      node.textContent = '';
+      node.classList.remove('is-error');
+    }, 3800);
+  }
+}
+
+function updateRecapPreview() {
+  const mode = state.recapMode;
+  const selectedItem = getCurrentItem();
+  const text = formatRekapTeks(state.products, {
+    mode,
+    selectedItem,
+    sealerCost: readForm().modalAlat,
+  });
+  const preview = el('recap-preview');
+  const copyBtn = el('copy-recap-btn');
+
+  if (!text) {
+    preview.classList.add('is-empty');
+    preview.textContent = mode === 'all'
+      ? 'Belum ada produk di tabel. Simpan produk terlebih dahulu.'
+      : 'Lengkapi form atau klik Edit pada produk untuk membuat rekap per produk.';
+    copyBtn.disabled = true;
+    return;
+  }
+
+  preview.classList.remove('is-empty');
+  const limit = 360;
+  preview.textContent = text.length > limit
+    ? `${text.slice(0, limit).trimEnd()}\n…`
+    : text;
+  copyBtn.disabled = false;
+}
+
+function setRecapMode(mode) {
+  state.recapMode = mode === 'all' ? 'all' : 'single';
+  document.querySelectorAll('[data-recap-mode]').forEach((button) => {
+    const active = button.dataset.recapMode === state.recapMode;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  showRecapStatus('');
+  updateRecapPreview();
+}
+
+async function salinTeksRekap({ mode = state.recapMode, selectedItem = getCurrentItem() } = {}) {
+  const text = formatRekapTeks(state.products, {
+    mode,
+    selectedItem,
+    sealerCost: readForm().modalAlat,
+  });
+
+  if (!text) {
+    const message = mode === 'all'
+      ? 'Belum ada produk di tabel untuk disalin.'
+      : 'Lengkapi data produk untuk membuat rekap per produk.';
+    showRecapStatus(message, 'error');
+    showToast(message);
+    return false;
+  }
+
+  const button = el('copy-recap-btn');
+  const label = button.textContent;
+  button.disabled = true;
+
+  try {
+    await copyToClipboard(text);
+    showRecapStatus('Tersalin ke clipboard');
+    showToast(mode === 'all' ? 'Rekap semua produk tersalin.' : 'Rekap produk tersalin.');
+    button.textContent = 'Tersalin';
+    window.setTimeout(() => {
+      if (button.textContent === 'Tersalin') button.textContent = label;
+    }, 1600);
+    return true;
+  } catch {
+    showRecapStatus('Gagal menyalin', 'error');
+    showToast('Gagal menyalin. Browser menolak akses clipboard.');
+    return false;
+  } finally {
+    updateRecapPreview();
+  }
+}
+
 /* ------------------------------ Inisialisasi ------------------------------ */
 
 function initDashboard() {
@@ -752,6 +940,12 @@ function initDashboard() {
   el('cancel-edit-btn').addEventListener('click', () => resetForm());
   el('refresh-btn').addEventListener('click', () => loadFromSheets({ manual: true }));
   el('copy-json-btn').addEventListener('click', copyCatalog);
+  el('copy-recap-btn').addEventListener('click', () => {
+    salinTeksRekap({ mode: state.recapMode, selectedItem: getCurrentItem() });
+  });
+  document.querySelectorAll('[data-recap-mode]').forEach((button) => {
+    button.addEventListener('click', () => setRecapMode(button.dataset.recapMode));
+  });
   el('lock-btn').addEventListener('click', lockPanel);
 
   el('product-body').addEventListener('click', (event) => {
