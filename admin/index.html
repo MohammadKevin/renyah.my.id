@@ -205,6 +205,22 @@
           </dl>
 
           <p class="summary-foot" id="summary-foot">Isi berat stok, harga beli, dan gramasi untuk melihat perhitungan.</p>
+
+          <div class="recap-box" aria-labelledby="recap-title">
+            <div class="recap-head">
+              <h3 id="recap-title">Rekap teks</h3>
+              <div class="recap-modes" role="group" aria-label="Mode rekap teks">
+                <button type="button" class="mode-btn is-active" data-recap-mode="single" aria-pressed="true">Per produk</button>
+                <button type="button" class="mode-btn" data-recap-mode="all" aria-pressed="false">Semua produk</button>
+              </div>
+            </div>
+            <pre class="recap-preview is-empty" id="recap-preview" tabindex="0" aria-label="Pratinjau teks rekap">Lengkapi form atau klik Edit pada produk untuk membuat rekap per produk.</pre>
+            <div class="recap-actions">
+              <button type="button" class="btn btn-outline" id="copy-recap-btn" disabled>Salin Teks</button>
+              <span class="recap-status" id="recap-status" role="status" aria-live="polite"></span>
+            </div>
+            <p class="recap-note">Pratinjau singkat. Teks lengkap akan disalin ke clipboard secara manual.</p>
+          </div>
         </aside>
       </div>
 

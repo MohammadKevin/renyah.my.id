@@ -26,6 +26,8 @@ const state = {
   dashboardReady: false,
   toastTimer: null,
   pinAttempts: 0,
+  recapMode: 'single',
+  recapStatusTimer: null,
 };
 
 /* ----------------------------- Angka & format ---------------------------- */
